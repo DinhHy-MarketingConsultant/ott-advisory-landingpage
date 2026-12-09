@@ -1,0 +1,14 @@
+#regForm .session-picker{min-width:0;margin:24px 0;padding:0;border:0;color:inherit}
+#regForm .session-picker legend{font:inherit;font-weight:700;padding:0;margin-bottom:8px}
+#regForm .session-picker legend span,#regForm #session-error{color:#ffb4a4}
+#regForm #session-help{margin:0 0 14px;font-size:14px;line-height:1.65}
+#regForm .session-option{display:flex;align-items:flex-start;gap:12px;padding:14px 12px;margin:10px 0;border:1px solid #ffffff45;border-radius:10px;cursor:pointer;line-height:1.5}
+#regForm .session-option:has(input:checked){border-color:#e9b96e;background:#e9b96e18}
+#regForm .session-option:focus-within{outline:2px solid #e9b96e;outline-offset:3px}
+#regForm .session-option input{flex:0 0 20px;width:20px;height:20px;margin:3px 0 0;accent-color:#e9b96e}
+#regForm .session-option span{min-width:0;display:block}
+#regForm .session-option strong,#regForm .session-option small{display:block;font-size:15px}
+#regForm .session-option small{opacity:.85;font-size:14px;margin-top:3px}
+#regForm #session-error{font-size:14px;margin:10px 0}
+#regForm #session-error[hidden]{display:none}
+#modalGreeting{white-space:pre-line}

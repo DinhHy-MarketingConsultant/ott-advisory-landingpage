@@ -100,19 +100,7 @@
   addEventListener('resize',()=>canvases.forEach(resizeCanvas),{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!userStarted)video.pause();}else{startCanvas();if(stage.getBoundingClientRect().bottom>0&&stage.getBoundingClientRect().top<innerHeight)previewVideo();}});
   reduce.addEventListener('change',()=>{measure();if(reduce.matches&&!userStarted)video.pause();startCanvas();});
-  // Accurate local-only form feedback; no network transmission is simulated.
-  const form=document.querySelector('#regForm');
   const modal=document.querySelector('#successModal');
-  form.addEventListener('submit',event=>{
-    event.preventDefault();
-    if(!form.reportValidity())return;
-    const data=Object.fromEntries(new FormData(form));
-    let stored=false;
-    try{const rows=JSON.parse(localStorage.getItem('ott_leads')||'[]');const leads=Array.isArray(rows)?rows:[];leads.push({...data,date:new Date().toISOString()});localStorage.setItem('ott_leads',JSON.stringify(leads));stored=true;}catch{}
-    document.querySelector('#modalTitle').textContent=stored?'Đã lưu trên thiết bị.':'Thiết bị chưa lưu được thông tin.';
-    document.querySelector('#modalGreeting').textContent=stored?`Chào ${data.fullname}, thông tin của bạn chỉ được lưu trong trình duyệt này, chưa gửi đến ban tổ chức.`:'Trình duyệt có thể đang chặn lưu dữ liệu. Vui lòng liên hệ ban tổ chức để được hướng dẫn đăng ký.';
-    modal.showModal();if(stored)form.reset();
-  });
   document.querySelectorAll('.modal-close,.modal-done').forEach(button=>button.addEventListener('click',()=>modal.close()));
   modal.addEventListener('click',event=>{if(event.target===modal){const r=modal.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)modal.close();}});
   if('ResizeObserver' in window){const frames=new ResizeObserver(()=>document.querySelectorAll('.corner-frame').forEach(frame=>frame.style.setProperty('--frame-height',`${frame.offsetHeight-1}px`)));document.querySelectorAll('.corner-frame').forEach(frame=>frames.observe(frame));}
